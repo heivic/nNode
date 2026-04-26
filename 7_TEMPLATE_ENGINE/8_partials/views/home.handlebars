@@ -1,0 +1,13 @@
+<h1>Ola Handlebars</h1>
+{{#if approved}}
+    <p>Aprovado</p>
+
+    {{else}}
+        <p>Cadastro precisa de aprovacao</p>
+{{/if}}
+
+{{#if auth}}
+    <p>
+        Você está autenticado, <a href="/dashboard">Clique aqui</a>, para acessar a área de membros.
+    </p>
+{{/if}}

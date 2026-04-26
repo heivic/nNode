@@ -1,0 +1,31 @@
+const express = require('express')
+const app = express()
+const port = '3000'
+
+//middleware
+const path = require('path')
+
+const basePath = path.join(__dirname, 'template')
+
+const checkAuth = function(req, res, next){
+    req.authStatus = true
+
+    if(req.authStatus){
+        console.log("Esta Logado, pode continuar")
+        next()
+    } else {
+        console.log("Nao esta logado, faca o login para continuar")
+        next()
+    }
+}
+
+app.use(checkAuth)
+
+
+app.get('/', (req, res) => {
+    res.sendFile(`${basePath}/index.html`)
+})
+
+app.listen(port, () => {
+    console.log(`Servidor rodando na portas ${port}, Atualizado`)
+})
